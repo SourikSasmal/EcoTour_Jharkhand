@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendors List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f7f6;
+      color: #333;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #4CAF50;
+      color: white;
+      padding: 15px 20px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .back-btn {
+      background: #fff;
+      color: #4CAF50;
+      border: none;
+      padding: 8px 15px;
+      font-size: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #e6e6e6;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: left;
+    }
+
+    th {
+      background: #4CAF50;
+      color: white;
+      font-size: 16px;
+    }
+
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    tr:hover {
+      background: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Vendors List
+    <a href="localsdashboard.html" class="back-btn">⬅ Go Back</a>
+  </header>
+
+  <div class="container">
+    <table>
+      <thead>
+        <tr>
+          <th>Vendor Name</th>
+          <th>Category</th>
+          <th>Contact</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Green Valley Homestay</td>
+          <td>Homestay</td>
+          <td>+91 98765 43210</td>
+        </tr>
+        <tr>
+          <td>Jharkhand Travels</td>
+          <td>Tour Guide</td>
+          <td>+91 91234 56789</td>
+        </tr>
+        <tr>
+          <td>Ranchi Restaurant</td>
+          <td>Restaurant</td>
+          <td>+91 99887 77665</td>
+        </tr>
+        <tr>
+          <td>Forest View Hotel</td>
+          <td>Hotel</td>
+          <td>+91 87654 32109</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

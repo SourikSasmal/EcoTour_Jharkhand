@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jharkhand Tourist Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(0, 60, 25, 0.9);
+      color: #fff;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.8rem;
+      background: linear-gradient(90deg, #9be15d, #00e3ae);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .back-btn {
+      background: #00b894;
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      background: #019870;
+    }
+
+    #map {
+      height: 90vh;
+      width: 100%;
+    }
+
+    .popup-content {
+      text-align: center;
+    }
+
+    .popup-content img {
+      width: 180px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+
+    .popup-content h3 {
+      margin: 0.3rem 0;
+      font-size: 1.2rem;
+      color: #333;
+    }
+
+    .popup-content p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .popup-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .popup-actions a,
+    .popup-actions button {
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .popup-actions a {
+      background: #00b894;
+      color: #fff;
+    }
+
+    .popup-actions a:hover {
+      background: #019870;
+    }
+
+    .popup-actions button {
+      background: #ff7675;
+      color: #fff;
+      border: none;
+    }
+
+    .popup-actions button:hover {
+      background: #d63031;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Jharkhand Tourist Map</h2>
+    <a href="touristmain.html" class="back-btn">⬅ Go Back</a>
+  </header>
+
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // Initialize the map centered on Jharkhand
+    var map = L.map('map').setView([23.6102, 85.2799], 7);
+
+    // Add OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Tourist places data
+    var places = [
+      {
+        name: "Dassam Falls",
+        coords: [23.25, 85.59],
+        img: "piccu/Dassam_Falls.jpg",
+        desc: "A famous waterfall near Ranchi, popular for its scenic beauty.",
+        link: "places/dassam.html"
+      },
+      {
+        name: "Betla National Park",
+        coords: [23.84, 84.19],
+        img: "piccu/Betla_National_Park.webp",
+        desc: "A wildlife sanctuary with elephants, tigers, and rich biodiversity.",
+        link: "places/betla.html"
+      },
+      {
+        name: "Baidyanath Dham",
+        coords: [24.48, 86.70],
+        img: "piccu/Baidyanath_Dham.jpg",
+        desc: "One of the 12 Jyotirlingas, a major pilgrimage site.",
+        link: "places/baidyanath.html"
+      },
+      {
+        name: "Hundru Falls",
+        coords: [23.35, 85.43],
+        img: "piccu/Hundru_Falls.webp",
+        desc: "One of the highest waterfalls in Jharkhand, located near Ranchi.",
+        link: "places/hundru.html"
+      }
+    ];
+
+    // Save to favourites
+    function addToFavourites(place) {
+      let favs = JSON.parse(localStorage.getItem("favourites")) || [];
+      if (!favs.some(f => f.name === place.name)) {
+        favs.push(place);
+        localStorage.setItem("favourites", JSON.stringify(favs));
+        alert(place.name + " added to favourites!");
+      } else {
+        alert(place.name + " is already in favourites.");
+      }
+    }
+
+    // Add markers with popups
+    places.forEach(place => {
+      var marker = L.marker(place.coords).addTo(map);
+      marker.bindPopup(`
+        <div class="popup-content">
+          <img src="${place.img}" alt="${place.name}">
+          <h3>${place.name}</h3>
+          <p>${place.desc}</p>
+          <div class="popup-actions">
+            <a href="${place.link}">More Details</a>
+            <button onclick='addToFavourites(${JSON.stringify(place)})'>❤ Add</button>
+          </div>
+        </div>
+      `);
+    });
+  </script>
+</body>
+</html>
